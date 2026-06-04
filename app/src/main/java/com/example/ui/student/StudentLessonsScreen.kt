@@ -43,33 +43,14 @@ fun StudentLessonsScreen(
     onNavigateToHome: () -> Unit,
     onNavigateToProgress: () -> Unit,
     onNavigateToQuizzesTab: () -> Unit,
-    onNavigateToLesson: () -> Unit
+    onNavigateToLesson: () -> Unit,
+    onNavigateToProfile: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
             DigitTabHeader(
                 actions = {
-                    Box(contentAlignment = Alignment.TopEnd) {
-                        IconButton(onClick = { /*TODO*/ }, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Outlined.Notifications, contentDescription = "Notifications", tint = LessonPrimaryText, modifier = Modifier.size(24.dp))
-                        }
-                        Box(
-                            modifier = Modifier
-                                .padding(top = 8.dp, end = 8.dp)
-                                .size(8.dp)
-                                .background(Color.Red, CircleShape)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Surface(
-                        modifier = Modifier.size(40.dp),
-                        shape = CircleShape,
-                        color = LessonLavender
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text("AM", color = LessonBlueText, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                        }
-                    }
+                    SharedStudentHeaderActions(onNavigateToProfile = onNavigateToProfile)
                 }
             )
         },
@@ -79,7 +60,8 @@ fun StudentLessonsScreen(
                 onNavigateToHome = onNavigateToHome,
                 onNavigateToLessons = {},
                 onNavigateToProgress = onNavigateToProgress,
-                onNavigateToQuizzes = onNavigateToQuizzesTab
+                onNavigateToQuizzes = onNavigateToQuizzesTab,
+                onNavigateToProfile = onNavigateToProfile
             )
         },
         containerColor = LessonScreenBg

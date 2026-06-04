@@ -46,32 +46,15 @@ fun StudentQuizzesScreen(
     onNavigateToWeeklyChallenge: () -> Unit,
     onNavigateToTimesTableBlitz: () -> Unit,
     onNavigateToShoppingMath: () -> Unit,
-    onNavigateToMathSolver: () -> Unit
+    onNavigateToMathSolver: () -> Unit,
+    onNavigateToProfile: () -> Unit = {}
 ) {
     Scaffold(
         containerColor = ScreenBg,
         topBar = {
             DigitTabHeader(
                 actions = {
-                    Box(contentAlignment = Alignment.TopEnd) {
-                        IconButton(onClick = { /*TODO*/ }, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Outlined.Notifications, contentDescription = "Notifications", tint = NavyBlue, modifier = Modifier.size(24.dp))
-                        }
-                        Box(
-                            modifier = Modifier
-                                .padding(top = 8.dp, end = 8.dp)
-                                .size(8.dp)
-                                .background(Color.Red, CircleShape)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Surface(
-                        modifier = Modifier.size(40.dp),
-                        shape = CircleShape,
-                        color = NavyBlue
-                    ) {
-                         Icon(Icons.Default.Person, contentDescription = "Avatar", tint = Color.White, modifier = Modifier.padding(8.dp))
-                    }
+                    SharedStudentHeaderActions(onNavigateToProfile = onNavigateToProfile)
                 }
             )
         },
@@ -81,7 +64,8 @@ fun StudentQuizzesScreen(
                 onNavigateToHome = onNavigateToHome,
                 onNavigateToLessons = onNavigateToLessonsTab,
                 onNavigateToProgress = onNavigateToProgress,
-                onNavigateToQuizzes = {}
+                onNavigateToQuizzes = {},
+                onNavigateToProfile = onNavigateToProfile
             )
         }
     ) { paddingValues ->

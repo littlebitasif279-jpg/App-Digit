@@ -26,7 +26,8 @@ fun StudentBottomNavBar(
     onNavigateToHome: () -> Unit,
     onNavigateToLessons: () -> Unit,
     onNavigateToProgress: () -> Unit,
-    onNavigateToQuizzes: () -> Unit
+    onNavigateToQuizzes: () -> Unit,
+    onNavigateToProfile: () -> Unit = {}
 ) {
     val isDark = isSystemInDarkTheme()
     val pillBg = if (isDark) Color(0xFF282A2D).copy(alpha = 0.95f) else Color.White.copy(alpha = 0.95f)
@@ -34,7 +35,7 @@ fun StudentBottomNavBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 20.dp),
         contentAlignment = Alignment.Center
     ) {
         Surface(
@@ -46,8 +47,8 @@ fun StudentBottomNavBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 NavItem(

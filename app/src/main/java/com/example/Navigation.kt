@@ -51,6 +51,9 @@ object Flashcard
 object ProgressTracker
 
 @Serializable
+object StudentProfile
+
+@Serializable
 object LessonUpload
 
 @Serializable

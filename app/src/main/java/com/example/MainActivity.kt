@@ -55,7 +55,8 @@ class MainActivity : ComponentActivity() {
                             onNavigateToQuiz = { navController.navigate(LessonQuiz) },
                             onNavigateToFlashcards = { navController.navigate(Flashcard) },
                             onNavigateToProgress = { navController.navigate(ProgressTracker) { popUpTo(StudentDashboard) { inclusive = false } } },
-                            onNavigateToQuizzesTab = { navController.navigate(QuizzesTab) { popUpTo(StudentDashboard) { inclusive = false } } }
+                            onNavigateToQuizzesTab = { navController.navigate(QuizzesTab) { popUpTo(StudentDashboard) { inclusive = false } } },
+                            onNavigateToProfile = { navController.navigate(StudentProfile) { popUpTo(StudentDashboard) { inclusive = false } } }
                         )
                     }
                     composable<TeacherDashboard> {
@@ -141,7 +142,8 @@ class MainActivity : ComponentActivity() {
                             onNavigateHome = { navController.navigate(StudentDashboard) { popUpTo(StudentDashboard) { inclusive = true } } },
                             onNavigateLessons = { navController.navigate(LessonsTab) { popUpTo(StudentDashboard) { inclusive = false } } },
                             onNavigateQuizzes = { navController.navigate(QuizzesTab) { popUpTo(StudentDashboard) { inclusive = false } } },
-                            onNavigateBack = { navController.popBackStack() }
+                            onNavigateBack = { navController.popBackStack() },
+                            onNavigateToProfile = { navController.navigate(StudentProfile) { popUpTo(StudentDashboard) { inclusive = false } } }
                         )
                     }
                     composable<LessonsTab>(
@@ -154,7 +156,8 @@ class MainActivity : ComponentActivity() {
                             onNavigateToHome = { navController.navigate(StudentDashboard) { popUpTo(StudentDashboard) { inclusive = true } } },
                             onNavigateToProgress = { navController.navigate(ProgressTracker) { popUpTo(StudentDashboard) { inclusive = false } } },
                             onNavigateToQuizzesTab = { navController.navigate(QuizzesTab) { popUpTo(StudentDashboard) { inclusive = false } } },
-                            onNavigateToLesson = { navController.navigate(LessonDetail) }
+                            onNavigateToLesson = { navController.navigate(LessonDetail) },
+                            onNavigateToProfile = { navController.navigate(StudentProfile) { popUpTo(StudentDashboard) { inclusive = false } } }
                         )
                     }
                     composable<QuizzesTab>(
@@ -172,7 +175,22 @@ class MainActivity : ComponentActivity() {
                             onNavigateToWeeklyChallenge = { navController.navigate(WeeklyChallenge) },
                             onNavigateToTimesTableBlitz = { navController.navigate(TimesTableBlitzGame) },
                             onNavigateToShoppingMath = { navController.navigate(ShoppingMathGame) },
-                            onNavigateToMathSolver = { navController.navigate(MathSolverGame) }
+                            onNavigateToMathSolver = { navController.navigate(MathSolverGame) },
+                            onNavigateToProfile = { navController.navigate(StudentProfile) { popUpTo(StudentDashboard) { inclusive = false } } }
+                        )
+                    }
+                    composable<StudentProfile>(
+                        enterTransition = { fadeIn(animationSpec = tween(0)) },
+                        exitTransition = { fadeOut(animationSpec = tween(0)) },
+                        popEnterTransition = { fadeIn(animationSpec = tween(0)) },
+                        popExitTransition = { fadeOut(animationSpec = tween(0)) }
+                    ) {
+                        com.example.ui.student.StudentProfileScreen(
+                            onNavigateBack = { navController.popBackStack() },
+                            onNavigateToHome = { navController.navigate(StudentDashboard) { popUpTo(StudentDashboard) { inclusive = true } } },
+                            onNavigateToLessons = { navController.navigate(LessonsTab) { popUpTo(StudentDashboard) { inclusive = false } } },
+                            onNavigateToProgress = { navController.navigate(ProgressTracker) { popUpTo(StudentDashboard) { inclusive = false } } },
+                            onNavigateToQuizzes = { navController.navigate(QuizzesTab) { popUpTo(StudentDashboard) { inclusive = false } } }
                         )
                     }
                     composable<MathSolverGame> {

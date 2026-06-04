@@ -14,7 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material.icons.filled.Style
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
@@ -142,7 +142,7 @@ fun DidYouKnowCard() {
                 modifier = Modifier.size(36.dp)
             ) {
                 Icon(
-                    Icons.Default.Info, 
+                    Icons.Default.Lightbulb, 
                     contentDescription = null, 
                     tint = Color.White,
                     modifier = Modifier.padding(8.dp)
@@ -429,7 +429,7 @@ fun WordOfTheDayCard() {
                 modifier = Modifier.size(36.dp)
             ) {
                 Icon(
-                    Icons.Default.VolumeUp, 
+                    Icons.Default.Style, 
                     contentDescription = null, 
                     tint = Color.White,
                     modifier = Modifier.padding(8.dp)
@@ -508,7 +508,7 @@ fun ReviewPreviousLessonCard(onNavigateToLesson: () -> Unit) {
             onClick = onNavigateToLesson,
             colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFF2D2B5A)),
             shape = CircleShape,
-            modifier = Modifier.fillMaxWidth().height(46.dp)
+            modifier = Modifier.fillMaxWidth().height(52.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("পড়া চালিয়ে যান", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)

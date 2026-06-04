@@ -1,6 +1,7 @@
 package com.example.ui.student
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -39,6 +40,8 @@ val SurfaceCard: Color
     @Composable get() = if (isSystemInDarkTheme()) Color(0xFF1E1E22) else Color(0xFFFFFFFF)
 val SurfaceContainerHighest: Color
     @Composable get() = if (isSystemInDarkTheme()) Color(0xFF33353A) else Color(0xFFE1E3E4)
+val SurfaceContainer: Color
+    @Composable get() = if (isSystemInDarkTheme()) Color(0xFF2B2D31) else Color(0xFFEDEEEF)
 val SurfaceContainerLow: Color
     @Composable get() = if (isSystemInDarkTheme()) Color(0xFF282A2F) else Color(0xFFF3F4F5)
 val SurfaceBg: Color
@@ -47,6 +50,37 @@ val OnSurface: Color
     @Composable get() = if (isSystemInDarkTheme()) Color(0xFFE1E3E4) else Color(0xFF191C1D)
 val OnSurfaceVariant: Color
     @Composable get() = if (isSystemInDarkTheme()) Color(0xFFC4C6D0) else Color(0xFF46464F)
+
+@Composable
+fun SharedStudentHeaderActions(onNavigateToProfile: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(Icons.Default.LocalFireDepartment, contentDescription = null, tint = AchievementOrange, modifier = Modifier.size(18.dp))
+        Spacer(modifier = Modifier.width(4.dp))
+        Text("৫", fontWeight = FontWeight.Bold, color = AchievementOrange, fontSize = 14.sp)
+    }
+    Spacer(modifier = Modifier.width(16.dp))
+    Box(contentAlignment = Alignment.TopEnd) {
+        IconButton(onClick = { /* TODO */ }, modifier = Modifier.size(40.dp)) {
+            Icon(Icons.Outlined.Notifications, contentDescription = "Notifications", tint = Primary, modifier = Modifier.size(24.dp))
+        }
+        Box(
+            modifier = Modifier
+                .padding(top = 8.dp, end = 8.dp)
+                .size(8.dp)
+                .background(Color.Red, CircleShape)
+        )
+    }
+    Spacer(modifier = Modifier.width(8.dp))
+    Surface(
+        modifier = Modifier.size(40.dp).clickable(onClick = onNavigateToProfile),
+        shape = CircleShape,
+        color = PrimaryContainer
+    ) {
+        Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.padding(8.dp), tint = Color.White)
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,40 +91,15 @@ fun StudentDashboardScreen(
     onNavigateToQuiz: () -> Unit,
     onNavigateToFlashcards: () -> Unit,
     onNavigateToProgress: () -> Unit,
-    onNavigateToQuizzesTab: () -> Unit
+    onNavigateToQuizzesTab: () -> Unit,
+    onNavigateToProfile: () -> Unit = {}
 ) {
     Scaffold(
         containerColor = SurfaceBg,
         topBar = {
             DigitTabHeader(
                 actions = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(Icons.Default.LocalFireDepartment, contentDescription = null, tint = AchievementOrange, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("৫", fontWeight = FontWeight.Bold, color = AchievementOrange, fontSize = 14.sp)
-                    }
-                    Spacer(modifier = Modifier.width(16.dp))
-                    Box(contentAlignment = Alignment.TopEnd) {
-                        IconButton(onClick = { /* TODO */ }, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Outlined.Notifications, contentDescription = "Notifications", tint = Primary, modifier = Modifier.size(24.dp))
-                        }
-                        Box(
-                            modifier = Modifier
-                                .padding(top = 8.dp, end = 8.dp)
-                                .size(8.dp)
-                                .background(Color.Red, CircleShape)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Surface(
-                        modifier = Modifier.size(40.dp),
-                        shape = CircleShape,
-                        color = PrimaryContainer
-                    ) {
-                        Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.padding(8.dp), tint = Color.White)
-                    }
+                    SharedStudentHeaderActions(onNavigateToProfile)
                 }
             )
         },
@@ -100,7 +109,8 @@ fun StudentDashboardScreen(
                 onNavigateToHome = onNavigateToHome,
                 onNavigateToLessons = onNavigateToLessonsTab,
                 onNavigateToProgress = onNavigateToProgress,
-                onNavigateToQuizzes = onNavigateToQuizzesTab
+                onNavigateToQuizzes = onNavigateToQuizzesTab,
+                onNavigateToProfile = onNavigateToProfile
             )
         }
     ) { paddingValues ->
@@ -137,30 +147,43 @@ fun StudentDashboardScreen(
                         )
                         Column(modifier = Modifier.padding(24.dp)) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Surface(shape = CircleShape, color = AchievementOrange.copy(alpha = 0.1f), modifier = Modifier.size(48.dp)) {
-                                    Icon(Icons.Default.EmojiEvents, contentDescription = null, tint = AchievementOrange, modifier = Modifier.padding(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 8.dp)) {
+                                    Surface(shape = CircleShape, color = AchievementOrange.copy(alpha = 0.1f), modifier = Modifier.size(40.dp)) {
+                                        Icon(Icons.Default.EmojiEvents, contentDescription = null, tint = AchievementOrange, modifier = Modifier.padding(8.dp))
+                                    }
+                                    Spacer(modifier = Modifier.width(12.dp))
+                                    Column {
+                                        Text("Daily Goal", fontWeight = FontWeight.Bold, color = OnSurface, fontSize = 16.sp)
+                                        Text("দৈনিক লক্ষ্য", fontSize = 12.sp, color = OnSurfaceVariant)
+                                    }
                                 }
-                                Spacer(modifier = Modifier.width(12.dp))
-                                Column {
-                                    Text("দৈনিক লক্ষ্য", fontWeight = FontWeight.Bold, color = OnSurface, fontSize = 18.sp)
-                                    Text("Daily Goal", fontSize = 12.sp, color = OnSurfaceVariant)
-                                }
+                                
+                                CustomProgressBar(
+                                    progress = 0.66f,
+                                    modifier = Modifier.fillMaxWidth().height(12.dp),
+                                    color = AchievementOrange,
+                                    trackColor = SurfaceContainerHighest
+                                )
                             }
-                            Text("২/৩ পাঠ", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = OnSurfaceVariant)
+                            
+                            Surface(
+                                color = SurfaceContainer,
+                                shape = RoundedCornerShape(percent = 50),
+                            ) {
+                                Text(
+                                    text = "66%",
+                                    color = AchievementOrange,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 14.sp,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                )
+                            }
                         }
-                        
-                        Spacer(modifier = Modifier.height(16.dp))
-                        LinearProgressIndicator(
-                            progress = { 0.66f },
-                            modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
-                            color = AchievementOrange,
-                            trackColor = SurfaceContainerHighest
-                        )
                         Spacer(modifier = Modifier.height(24.dp))
                         Button(
                             onClick = onNavigateToLesson, 
@@ -191,7 +214,7 @@ fun StudentDashboardScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Surface(shape = CircleShape, color = SecondaryContainer.copy(alpha = 0.5f), modifier = Modifier.size(56.dp)) {
-                            Icon(Icons.Default.Quiz, contentDescription = null, tint = Primary, modifier = Modifier.padding(14.dp))
+                            Icon(Icons.Default.Timer, contentDescription = null, tint = Primary, modifier = Modifier.padding(14.dp))
                         }
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
@@ -209,44 +232,72 @@ fun StudentDashboardScreen(
                 }
             }
 
-            // Recent Lessons
+            // My Subjects
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Bottom
+                    horizontalArrangement = Arrangement.Start,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column {
-                        Text("সাম্প্রতিক পাঠসমূহ", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Primary)
-                        Text("Recent Lessons", fontSize = 12.sp, color = OnSurfaceVariant)
-                    }
-                    TextButton(onClick = { onNavigateToLessonsTab() }) { 
-                        Text("সব দেখ", fontWeight = FontWeight.SemiBold, color = Primary) 
-                    }
+                    Icon(
+                        Icons.Default.MenuBook, 
+                        contentDescription = "My subjects", 
+                        tint = Primary, 
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("My subjects", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Primary)
                 }
             }
 
+            item { Spacer(modifier = Modifier.height(16.dp)) }
+
             item {
-                // We use a Column of two items or Row (if wide). For mobile, a Column of cards.
                 Column(modifier = Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    LessonCard(
-                        title = "যোগ ও বিয়োগ",
-                        category = "গণিত",
-                        progress = 0.8f,
-                        icon = Icons.Default.Calculate,
-                        iconCol = SecondaryContainer,
-                        iconTint = Primary,
-                        onClick = onNavigateToLesson
-                    )
-                    LessonCard(
-                        title = "সৌরজগৎ",
-                        category = "বিজ্ঞান",
-                        progress = 0.4f,
-                        icon = Icons.Default.WbSunny,
-                        iconCol = TertiaryContainer,
-                        iconTint = if (isSystemInDarkTheme()) Color(0xFFF9E28B) else Color(0xFF4B3F00),
-                        onClick = onNavigateToLesson
-                    )
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        SubjectCard(
+                            subjectEn = "Mathematics",
+                            subjectBn = "গণিত",
+                            progress = 0.72f,
+                            icon = Icons.Default.Calculate,
+                            iconBgColor = Color(0xFFF1EEFE),
+                            iconTintColor = Color(0xFF5C52C9),
+                            progressColor = Color(0xFF5C52C9),
+                            modifier = Modifier.weight(1f)
+                        )
+                        SubjectCard(
+                            subjectEn = "Science",
+                            subjectBn = "বিজ্ঞান",
+                            progress = 0.45f,
+                            icon = Icons.Default.Science,
+                            iconBgColor = Color(0xFFE8F6F1),
+                            iconTintColor = Color(0xFF2B8F72),
+                            progressColor = Color(0xFF2B8F72),
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        SubjectCard(
+                            subjectEn = "English",
+                            subjectBn = "ইংরেজি",
+                            progress = 0.60f,
+                            icon = Icons.Default.Language,
+                            iconBgColor = Color(0xFFFBF2E6),
+                            iconTintColor = Color(0xFFC7782A),
+                            progressColor = Color(0xFFC7782A),
+                            modifier = Modifier.weight(1f)
+                        )
+                        SubjectCard(
+                            subjectEn = "Bangla",
+                            subjectBn = "বাংলা",
+                            progress = 0.88f,
+                            icon = Icons.Default.Translate,
+                            iconBgColor = Color(0xFFFCECF2),
+                            iconTintColor = Color(0xFFD44B7E),
+                            progressColor = Color(0xFFD44B7E),
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
             
@@ -256,56 +307,77 @@ fun StudentDashboardScreen(
 }
 
 @Composable
-fun LessonCard(title: String, category: String, progress: Float, icon: ImageVector, iconCol: Color, iconTint: Color, onClick: () -> Unit) {
+fun SubjectCard(
+    subjectEn: String,
+    subjectBn: String,
+    progress: Float,
+    icon: ImageVector,
+    iconBgColor: Color,
+    iconTintColor: Color,
+    progressColor: Color,
+    modifier: Modifier = Modifier
+) {
     Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(32.dp),
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
         color = SurfaceCard,
-        shadowElevation = 2.dp,
-        border = androidx.compose.foundation.BorderStroke(1.dp, SurfaceContainerHighest),
-        onClick = onClick
+        shadowElevation = 0.dp,
+        border = androidx.compose.foundation.BorderStroke(1.dp, SurfaceContainerHighest)
     ) {
-        Box {
-            // Background decor
-            Box(modifier = Modifier.align(Alignment.TopEnd).size(128.dp).clip(RoundedCornerShape(bottomStart = 100.dp)).background(iconCol.copy(alpha = 0.3f)))
-
-            Column(modifier = Modifier.padding(32.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Surface(shape = CircleShape, color = iconCol, shadowElevation = 1.dp, modifier = Modifier.size(64.dp)) {
-                        Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.padding(16.dp))
-                    }
-                    Surface(
-                        color = if (category == "গণিত") PrimaryContainer else SurfaceContainerHighest,
-                        shape = CircleShape
-                    ) {
-                        Text(
-                            text = category,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (category == "গণিত") PrimaryFixed else OnSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(32.dp))
-                Text(title, fontWeight = FontWeight.Bold, color = Primary, fontSize = 20.sp)
-                Spacer(modifier = Modifier.height(24.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Progress", fontSize = 11.sp, color = OnSurfaceVariant)
-                    Text("${(progress * 100).toInt()} %", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Primary)
-                }
-                Spacer(modifier = Modifier.height(8.dp))
-                LinearProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
-                    color = Primary,
+        Column(modifier = Modifier.padding(20.dp)) {
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = iconBgColor,
+                modifier = Modifier.size(48.dp)
+            ) {
+                Icon(icon, contentDescription = subjectEn, tint = iconTintColor, modifier = Modifier.padding(12.dp))
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+            Column(modifier = Modifier.padding(bottom = 8.dp)) {
+                Text(subjectEn, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = OnSurface)
+                Text(subjectBn, fontSize = 12.sp, color = OnSurfaceVariant)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                CustomProgressBar(
+                    progress = progress,
+                    modifier = Modifier.weight(1f).height(12.dp),
+                    color = progressColor,
                     trackColor = SurfaceContainerHighest
                 )
+                Surface(
+                    color = SurfaceContainer,
+                    shape = RoundedCornerShape(percent = 50)
+                ) {
+                    Text(
+                        "${(progress * 100).toInt()}%",
+                        color = progressColor,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 12.sp,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
             }
         }
+    }
+}
+
+@Composable
+fun CustomProgressBar(
+    progress: Float,
+    color: Color,
+    trackColor: Color,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(percent = 50))
+            .background(trackColor)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(fraction = progress.coerceIn(0f, 1f))
+                .fillMaxHeight()
+                .background(color)
+        )
     }
 }

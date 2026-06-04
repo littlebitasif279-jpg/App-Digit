@@ -48,34 +48,14 @@ fun ProgressTrackerScreen(
     onNavigateHome: () -> Unit,
     onNavigateLessons: () -> Unit,
     onNavigateQuizzes: () -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    onNavigateToProfile: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
             DigitTabHeader(
                 actions = {
-                    Box(contentAlignment = Alignment.TopEnd) {
-                        IconButton(onClick = { /*TODO*/ }, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Outlined.Notifications, contentDescription = "Notifications", tint = ProgressPrimaryText, modifier = Modifier.size(24.dp))
-                        }
-                        Box(
-                            modifier = Modifier
-                                .padding(top = 8.dp, end = 8.dp)
-                                .size(8.dp)
-                                .background(Color.Red, CircleShape)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Surface(
-                        modifier = Modifier.size(40.dp),
-                        shape = CircleShape,
-                        color = ProgressLavender,
-                        border = androidx.compose.foundation.BorderStroke(2.dp, ProgressTeal.copy(alpha = 0.5f))
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text("AM", color = ProgressBlueText, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                        }
-                    }
+                    SharedStudentHeaderActions(onNavigateToProfile = onNavigateToProfile)
                 }
             )
         },
@@ -85,7 +65,8 @@ fun ProgressTrackerScreen(
                 onNavigateToHome = onNavigateHome,
                 onNavigateToLessons = onNavigateLessons,
                 onNavigateToProgress = {},
-                onNavigateToQuizzes = onNavigateQuizzes
+                onNavigateToQuizzes = onNavigateQuizzes,
+                onNavigateToProfile = onNavigateToProfile
             )
         },
         containerColor = ProgressScreenBg
@@ -242,31 +223,24 @@ fun SubjectProgressItem(titleEn: String, titleBn: String, progress: Float, color
         
         Spacer(modifier = Modifier.width(16.dp))
         
-        LinearProgressIndicator(
-            progress = { progress },
+        CustomProgressBar(
+            progress = progress,
             modifier = Modifier
                 .weight(1f)
-                .height(12.dp)
-                .clip(CircleShape),
+                .height(12.dp),
             color = color,
             trackColor = ProgressTrackColor
         )
         
         Spacer(modifier = Modifier.width(16.dp))
         
-        Surface(
-            shape = CircleShape,
-            color = ProgressTrackColor,
-            modifier = Modifier.padding(start = 4.dp)
-        ) {
-            Text(
-                text = "${(progress * 100).toInt()}%",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                color = color,
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                textAlign = TextAlign.Center
-            )
-        }
+        Text(
+            text = "${(progress * 100).toInt()}%",
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            color = color,
+            textAlign = TextAlign.End,
+            modifier = Modifier.width(32.dp)
+        )
     }
 }
